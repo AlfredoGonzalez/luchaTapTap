@@ -297,6 +297,10 @@
     "exit_leave": "Salir",
     "settings_rate": "Califica la app",
     "settings_rate_sub": "Cuéntanos qué te parece en Google Play",
-    "rate_url": "https://play.google.com/store/apps/details?id=com.am23studios.luchataptap"
+    "rate_url": "https://play.google.com/store/apps/details?id=com.am23studios.luchataptap",
+    "settings_help": "Ayuda y comentarios",
+    "settings_help_sub": "Escríbenos si encuentras un problema o tienes ideas",
+    "help_email": "23am.studios@gmail.com",
+    "help_subject": "Lucha Tap, Tap! - Comentarios"
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_info.dart';
 import '../core/palette.dart';
@@ -36,6 +37,27 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
       () =>
           _message = strings.t(restored > 0 ? 'restore_done' : 'restore_none'),
     );
+  }
+
+  /// Opens the mail app with the studio's address and a ready subject; a
+  /// failed launch is ignored on purpose.
+  Future<void> _help() async {
+    final strings = ref.read(stringsProvider);
+    final subject = Uri.encodeComponent(strings.t('help_subject'));
+    final mail = Uri.parse('mailto:${strings.t('help_email')}?subject=$subject');
+    try {
+      await launchUrl(mail, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
+  /// Opens the store listing; a failed launch is ignored on purpose.
+  Future<void> _rate() async {
+    final url = ref.read(stringsProvider).t('rate_url');
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // Nothing to show: the player can try again.
+    }
   }
 
   /// "Idioma": Automático (the phone's), then each language in turn.
@@ -125,6 +147,8 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                 ref.read(tutorialProvider.notifier).restart();
                 ref.read(viewProvider.notifier).show(GameView.fight);
               }),
+              action('settings_rate', subKey: 'settings_rate_sub', onTap: _rate),
+              action('settings_help', subKey: 'settings_help_sub', onTap: _help),
               action('settings_credits', onTap: () => ref.read(viewProvider.notifier).show(GameView.credits)),
               action('settings_privacy', onTap: () => ref.read(dialogProvider.notifier).open(GameDialog.privacy)),
               action('settings_delete',

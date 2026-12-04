@@ -1,6 +1,7 @@
 
 import 'package:clock/clock.dart';
 import 'package:flame/game.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -407,6 +408,8 @@ void main() {
         expect(find.text('Efectos'), findsOneWidget);
         // The last settings row ("Borrar datos") can be scrolled into view.
         await tester.scrollUntilVisible(find.text('Borrar datos'), 40, scrollable: find.byType(Scrollable).last);
+        await tester.ensureVisible(find.text('Borrar datos'));
+        await tester.pump(_short);
         final area = tester.getRect(find.byType(ListView).last);
         final last = tester.getRect(find.text('Borrar datos'));
         expect(area.contains(last.center), isTrue);
@@ -617,6 +620,54 @@ void main() {
       await tester.pump(_short);
       expect(find.text('TALENTOS'), findsNothing);
       expect(find.text('Pelea 1'), findsOneWidget);
+      await closeApp(tester);
+    });
+  });
+
+  group('exit confirmation', () {
+    testWidgets('Back on the fight screen asks; "Quedarme" stays; Back again closes it', (tester) async {
+      final c = await pumpApp(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pump(_short);
+      expect(c.read(dialogProvider), GameDialog.exit);
+      expect(find.text('¿Salir del juego?'), findsOneWidget);
+      await tapButton(tester, 'Quedarme');
+      expect(c.read(dialogProvider), isNull);
+      expect(find.text('¿Salir del juego?'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pump(_short);
+      expect(find.text('¿Salir del juego?'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pump(_short);
+      expect(find.text('¿Salir del juego?'), findsNothing);
+      expect(find.text('Pelea 1'), findsOneWidget);
+      await closeApp(tester);
+    });
+
+    testWidgets('"Salir" leaves the app', (tester) async {
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        calls.add(call.method);
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      await pumpApp(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pump(_short);
+      expect(calls, isNot(contains('SystemNavigator.pop')));
+      await tapButton(tester, 'Salir');
+      expect(calls, contains('SystemNavigator.pop'));
+      await closeApp(tester);
+    });
+
+    testWidgets('Back on another view returns to the fight with no dialog', (tester) async {
+      final c = await pumpApp(tester);
+      await openTab(tester, 'Tienda');
+      await tester.binding.handlePopRoute();
+      await tester.pump(_short);
+      expect(c.read(viewProvider), GameView.fight);
+      expect(c.read(dialogProvider), isNull);
+      expect(find.text('¿Salir del juego?'), findsNothing);
       await closeApp(tester);
     });
   });
@@ -1037,6 +1088,9 @@ void main() {
       await pumpApp(tester);
       await tester.tap(find.bySemanticsLabel('AJUSTES'));
       await tester.pump(_short);
+      await tester.scrollUntilVisible(find.text('Créditos'), 40, scrollable: find.byType(Scrollable).last);
+      await tester.ensureVisible(buttonLabelled('Créditos'));
+      await tester.pump(_short);
       await tester.tap(buttonLabelled('Créditos'));
       await tester.pump(_short);
       expect(find.text('CRÉDITOS'), findsOneWidget);
@@ -1050,6 +1104,9 @@ void main() {
     testWidgets('privacy shows its placeholder text', (tester) async {
       await pumpApp(tester);
       await tester.tap(find.bySemanticsLabel('AJUSTES'));
+      await tester.pump(_short);
+      await tester.scrollUntilVisible(find.text('Privacidad'), 40, scrollable: find.byType(Scrollable).last);
+      await tester.ensureVisible(buttonLabelled('Privacidad'));
       await tester.pump(_short);
       await tester.tap(buttonLabelled('Privacidad'));
       await tester.pump(_short);

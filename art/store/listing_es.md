@@ -2,47 +2,53 @@
 
 ## Descripción corta (máx. 80)
 
-Toca, entrena y conquista la arena en este juego de lucha libre pixel art
+Juego de lucha libre idle: toca, colecciona máscaras y vence a los jefes
 
 ## Descripción completa (máx. 4000)
 
-¡Ponte la máscara y sube al cuadrilátero!
+Lucha Tap, Tap! es un juego de lucha libre idle y clicker en pixel art retro de 16 bits. Toca para pelear, colecciona máscaras, contrata entrenadores y sube de liga hasta ser leyenda del ring. Se juega sin internet.
 
-Lucha Tap, Tap! es un juego de lucha libre con estilo retro de 16 bits. Empiezas como luchador novato en la Arena del Barrio y cada toque es un golpe. Gana peleas, junta monedas y abre camino hasta convertirte en leyenda del ring.
+Empiezas como luchador novato en la Arena del Barrio y cada toque es un golpe. Gana peleas, junta monedas, mejora a tu luchador y vence a los jefes de cada liga.
 
 ★ TOCA PARA PELEAR
-Cada toque lanza un golpe. Llena el combo y remata con la PATADA: toca los círculos antes de que se encojan para que pegue con toda su fuerza.
+Cada toque lanza un golpe. Llena el combo y remata con la PATADA final: toca los círculos antes de que se encojan para que pegue con toda su fuerza.
 
-★ MEJORA Y CONTRATA
-Sube de nivel tus puños y contrata entrenadores que pelean por ti, cada uno con su propio talento especial.
-
-★ VENCE A LOS JEFES
+★ 3 LIGAS CON JEFES
 Al final de cada liga te espera un jefe con el reloj en contra. ¿No pudiste? Entrena, regresa y desquítate.
 
-★ HABILIDADES ESPECIALES
-La Plancha, la Furia, el Grito, la Llave y más. Úsalas en el momento justo para voltear la pelea.
-
-★ CINTURONES Y TALENTOS
-Cambia de máscara para reiniciar tu carrera y ganar cinturones. Con ellos desbloqueas talentos permanentes y vuelves más fuerte.
-
-★ COLECCIONA MÁSCARAS
+★ 13 MÁSCARAS PARA COLECCIONAR
 Cada máscara da un bono distinto. Algunas se ganan venciendo jefes y otras en eventos de temporada.
 
-★ METAS DIARIAS Y LOGROS
-Cumple metas cada día, cobra tu recompensa diaria y abre el cofre del día.
+★ 6 ENTRENADORES
+Contrata entrenadores que pelean por ti, cada uno con su propio talento especial. Siguen peleando aunque no estés jugando.
 
-★ JUEGA A TU RITMO
-Tus entrenadores siguen peleando aunque no estés jugando. Al volver te esperan tus ganancias.
+★ 5 HABILIDADES ESPECIALES
+Plancha, Furia, Suerte, Grito y Llave. Úsalas en el momento justo para voltear la pelea.
+
+★ TALENTOS PERMANENTES
+Cambia de máscara para reiniciar tu carrera y ganar cinturones. Con ellos desbloqueas 9 talentos en 3 ramas y vuelves más fuerte.
+
+★ METAS Y RECOMPENSAS DIARIAS
+Cumple metas cada día, sigue el calendario de 7 días y abre el cofre del día. Además, logros y eventos de temporada como la Nochebuena y el Fin de Semana Dorado.
+
+★ GANANCIAS SIN CONEXIÓN
+Tus entrenadores siguen trabajando mientras no juegas. Al volver te esperan tus ganancias.
 
 CARACTERÍSTICAS
-• Pixel art hecho a mano: luchadores, arenas y animaciones
-• Patada final interactiva
-• Ligas, rivales y jefes con personalidad
-• Habilidades, talentos y máscaras
-• Ganancias mientras no juegas
+• Pixel art retro de 16 bits: luchadores, arenas y animaciones
+• Juego de toques (tap) con patada final interactiva
+• Progresión incremental: mejoras, entrenadores y talentos
+• 3 ligas, rivales y jefes con personalidad
+• 13 máscaras, 5 habilidades, 9 talentos
+• Metas diarias, calendario de 7 días y cofre diario
+• Eventos de temporada
 • Se juega sin internet
 • En español e inglés
 
 Gratis para jugar. Incluye anuncios opcionales con recompensa y compras opcionales dentro del juego.
 
 Toca. Entrena. Conquista la arena.
+
+---
+Palabras clave sugeridas (para el diseñador, no pegar en la ficha):
+lucha libre, juego de lucha libre, idle, clicker, tap, incremental, pixel art, retro 16 bits, luchadores, máscaras, sin internet

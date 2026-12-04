@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -325,6 +326,37 @@ class DeleteDataDialog extends ConsumerWidget {
           label: strings.t('dialog_back'),
           style: PixelButtonStyle.secondary,
           onPressed: () => ref.read(dialogProvider.notifier).close(),
+        ),
+      ],
+    );
+  }
+}
+
+/// Asks before leaving the game when Back is pressed on the fight screen.
+class ExitDialog extends ConsumerWidget {
+  const ExitDialog({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = ref.watch(stringsProvider);
+    return PixelDialog(
+      title: strings.t('exit_title'),
+      body: [
+        PixelText(
+          strings.t('exit_text'),
+          wrap: true,
+          color: Palette.fog.color,
+        ),
+      ],
+      actions: [
+        PixelButton(
+          label: strings.t('exit_stay'),
+          onPressed: () => ref.read(dialogProvider.notifier).close(),
+        ),
+        PixelButton(
+          label: strings.t('exit_leave'),
+          style: PixelButtonStyle.secondary,
+          onPressed: () => SystemNavigator.pop(),
         ),
       ],
     );

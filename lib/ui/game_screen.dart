@@ -77,9 +77,9 @@ class GameScreen extends ConsumerWidget {
     return PopScope(
       // The Android back button closes pop-ups and returns from other views;
       // the offline pop-up collects the base amount (it never blocks the
-      // reward) and the boss intro stays until "¡A PELEAR!".
-      canPop:
-          view == GameView.fight && dialog == null && !hasOffline && !bossIntro,
+      // reward) and the boss intro stays until "¡A PELEAR!". On the main fight
+      // screen it asks before leaving the game.
+      canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
         if (hasOffline) {
@@ -87,7 +87,11 @@ class GameScreen extends ConsumerWidget {
         } else if (dialog != null) {
           ref.read(dialogProvider.notifier).close();
         } else if (!bossIntro) {
-          ref.read(viewProvider.notifier).back();
+          if (view == GameView.fight) {
+            ref.read(dialogProvider.notifier).open(GameDialog.exit);
+          } else {
+            ref.read(viewProvider.notifier).back();
+          }
         }
       },
       child: Stack(
@@ -130,6 +134,7 @@ class GameScreen extends ConsumerWidget {
           if (dialog == GameDialog.info) const InfoDialog(),
           if (dialog == GameDialog.beltsInfo) const BeltsInfoDialog(),
           if (dialog == GameDialog.deleteData) const DeleteDataDialog(),
+          if (dialog == GameDialog.exit) const ExitDialog(),
           if (hasOffline) const OfflineDialog(),
           if (bossIntro) const BossIntro(),
           if (dailyPopup) const DailyRewardDialog(),
