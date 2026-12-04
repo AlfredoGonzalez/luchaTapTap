@@ -290,6 +290,13 @@
     "tut_prestige_tour": "Toca \"Cambiar de máscara\": vuelves a la pelea 1 sin mejoras ni entrenadores, pero ganas cinturones y conservas máscaras y talentos.",
     "tut_goals_back": "¡Ya cobraste tu premio! Ahora regresemos a la lucha: toca aquí.",
     "privacy_url": "https://23amstudios.monse.mx/privacidad/luchataptap",
-    "privacy_open": "Abrir"
+    "privacy_open": "Abrir",
+    "exit_title": "¿Salir del juego?",
+    "exit_text": "Tu progreso se guarda solo. Tus entrenadores seguirán peleando mientras no estés.",
+    "exit_stay": "Quedarme",
+    "exit_leave": "Salir",
+    "settings_rate": "Califica la app",
+    "settings_rate_sub": "Cuéntanos qué te parece en Google Play",
+    "rate_url": "https://play.google.com/store/apps/details?id=com.am23studios.luchataptap"
   }
 }

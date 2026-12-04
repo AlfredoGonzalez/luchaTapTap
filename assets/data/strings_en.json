@@ -386,6 +386,13 @@
     "tut_prestige_tour": "Tap \"Change mask\": you go back to fight 1 without upgrades or trainers, but you earn belts and keep your masks and talents.",
     "tut_goals_back": "You claimed your prize! Now back to the fight: tap here.",
     "privacy_url": "https://23amstudios.monse.mx/privacidad/luchataptap",
-    "privacy_open": "Open"
+    "privacy_open": "Open",
+    "exit_title": "Leave the game?",
+    "exit_text": "Your progress saves itself. Your trainers keep fighting while you are away.",
+    "exit_stay": "Stay",
+    "exit_leave": "Exit",
+    "settings_rate": "Rate the app",
+    "settings_rate_sub": "Tell us what you think on Google Play",
+    "rate_url": "https://play.google.com/store/apps/details?id=com.am23studios.luchataptap"
   }
 }
